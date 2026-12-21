@@ -1,8 +1,7 @@
-// ✏️ Modifiez uniquement ce fichier pour personnaliser le portfolio.
 export const profile = {
   name: 'Djebbar Babouri',
   email: 'djebbarbabouri@gmail.com',
-  photo: '/photo.jpg', // optionnel : mettez votre photo dans /public (sinon initiales)
+  photo: '/photo.jpg', 
   cv: { fr: '/cv_djebbar_babouri.pdf', en: '/cv_djebbar_babouri.pdf' }, // PDF dans /public
   github: 'https://github.com/djebbarBABOURI',
   linkedin: 'https://linkedin.com/in/djebbar-babouri-567847283',
@@ -120,6 +119,26 @@ export const projects = [
     repo: 'https://github.com/djebbarBABOURI/projet-Rylize.git',
     demo: '/projets-gifs/rylize_demo.gif',
     visit: 'https://projet-rylize.vercel.app/'
+  },
+    {
+    name: L('Domino en ligne avec adversaire IA', 'Online dominoes with an AI opponent'),
+    image: '/projects/domino.png',
+    tags: ['JavaScript', 'Node.js', 'WebSockets', 'Redis', 'A*', 'Minimax'],
+    period: L('Automne 2026', 'Fall 2026'),
+    context: L('Projet personnel', 'Personal project'),
+    desc: {
+      fr: [
+        'Un jeu de domino jouable dans le navigateur, contre l’ordinateur ou avec un ami grâce à un simple lien d’invitation. Entre amis, chacun peut demander un coup de pouce à l’IA : elle estime ses chances de gagner la manche et lui suggère un coup, sans jamais regarder la main de l’autre.',
+        'C’est aussi mon terrain d’essai pour les algorithmes de recherche : sur 20 mains de 8 tuiles, A* trouve le même coût optimal que la recherche à coût uniforme en développant environ 5 fois moins d’états. L’adversaire s’appuie sur l’élagage alpha-bêta et imagine plusieurs mains possibles, puisqu’il ne voit pas les vôtres.'
+      ],
+      en: [
+        'A dominoes game you can play in the browser, against the computer or with a friend through a simple invite link. In friend games, either player can ask the AI for a hand: it estimates their chances of winning the round and suggests a move, without ever peeking at the other hand.',
+        'It is also my playground for search algorithms: on 20 hands of 8 tiles, A* reaches the same optimal cost as uniform-cost search while expanding about 5 times fewer states. The opponent uses alpha-beta pruning and imagines several possible hands, since it cannot see yours.'
+      ]
+    },
+    repo: 'https://github.com/djebbarBABOURI/domino',
+    demo: '/projets-gifs/domino_demo.gif',
+    visit: 'https://domino-git-main-djebbar.vercel.app/'
   },
 ]
 export const certifications = [
