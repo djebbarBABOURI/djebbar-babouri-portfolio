@@ -140,20 +140,22 @@ export const projects = [
     demo: '/projets-gifs/domino_demo.gif',
     visit: 'https://domino-git-main-djebbar.vercel.app/'
   },
-    {
-    name: L('Telco Customer Churn : Prédiction et rétention des clients', 'Telco Customer Churn : Customer churn prediction and retention'),
+  {
+    name: L('Telco Customer Churn : prédiction et rétention des clients', 'Telco Customer Churn: prediction and retention'),
     image: '/projects/telco-churn.png',
-    tags: ['Python', 'scikit-learn', 'pandas', 'mlxtend', 'Streamlit', 'pytest', 'GitHub Actions'],
+    tags: ['Python', 'scikit-learn', 'SHAP', 'FastAPI', 'Streamlit', 'pandas', 'mlxtend', 'pytest', 'GitHub Actions'],
     period: L('Hiver 2026', 'Winter 2026'),
     context: L('Projet personnel', 'Personal project'),
     desc: {
       fr: [
-        'Projet de data science répondant à une question métier : quels clients télécom risquent de résilier, et lesquels contacter en priorité avec un budget limité ? Pipeline complet sur le jeu public IBM Telco (7 043 clients) : nettoyage, analyse exploratoire, classification, régression, clustering, règles Apriori et détection d’anomalies, avec un tableau de bord Streamlit.',
-        'Gradient Boosting : AUC de 0,846 sur le jeu de test. En abaissant le seuil de décision de 0,50 à 0,14, les Faux Négatifs passent de 185 à 39 et les Faux Positifs de 98 à 434 ; le rappel atteint 90 % (précision : 44 %) et le coût simulé baisse d’environ 39 % (hypothèses : 500 par Faux Négatif, 100 par Faux Positif).'
+        'Quels clients télécom risquent de résilier, et lesquels contacter en priorité avec un budget limité ? Pipeline complet sur le jeu public IBM Telco (7 043 clients) : analyse exploratoire, classification, régression, clustering, règles Apriori et détection d’anomalies.',
+        'Gradient Boosting : AUC de 0,846 sur le jeu de test. En abaissant le seuil de décision de 0,50 à 0,14, le rappel atteint 90 % (précision : 44 %) et le coût simulé baisse d’environ 39 % (hypothèses : 500 par faux négatif, 100 par faux positif).',
+        'Prédictions expliquées avec SHAP et servies par une API FastAPI, reliée à un tableau de bord Streamlit.'
       ],
       en: [
-        'Data science project addressing a business question: which telecom customers are likely to leave, and whom to contact first on a limited budget? End-to-end pipeline on the public IBM Telco dataset (7,043 customers): cleaning, exploratory analysis, classification, regression, clustering, Apriori rules and anomaly detection, with a Streamlit dashboard.',
-        'Gradient Boosting reaches 0.846 AUC on the test set. Lowering the decision threshold from 0.50 to 0.14 cuts False Negatives from 185 to 39 while False Positives rise from 98 to 434; recall reaches 90% (precision: 44%) and the simulated cost drops by about 39% (assumptions: 500 per False Negative, 100 per False Positive).'
+        'Which telecom customers are likely to leave, and whom to contact first on a limited budget? End-to-end pipeline on the public IBM Telco dataset (7,043 customers): exploratory analysis, classification, regression, clustering, Apriori rules and anomaly detection.',
+        'Gradient Boosting reaches 0.846 AUC on the test set. Lowering the decision threshold from 0.50 to 0.14 brings recall to 90% (precision: 44%) and cuts the simulated cost by about 39% (assumptions: 500 per false negative, 100 per false positive).',
+        'Predictions are explained with SHAP and served by a FastAPI API connected to a Streamlit dashboard.'
       ]
     },
     repo: 'https://github.com/djebbarBABOURI/telco-customer-churn',
