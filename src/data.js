@@ -101,7 +101,7 @@ export const projects = [
   {
     name: L('Application de gestion des dépenses personnelles', 'Personal expense tracker'),
     image: '/projects/expense-tracker.png',
-    tags: ['scikit-learn', 'React', 'Node.js', 'Express', 'MongoDB', 'Python', 'FastAPI', 'Docker'],
+    tags: ['scikit-learn', 'React', 'Node.js', 'Express', 'MongoDB', 'Python', 'FastAPI', 'Docker', 'GitHub Actions'],
     period: L('Automne 2026', 'Fall 2026'),
     context: L('Projet personnel', 'Personal project'),
     desc: {
@@ -123,7 +123,7 @@ export const projects = [
     {
     name: L('Domino en ligne avec adversaire IA', 'Online dominoes with an AI opponent'),
     image: '/projects/domino.png',
-    tags: ['JavaScript', 'Node.js', 'WebSockets', 'Redis', 'A*', 'Minimax'],
+    tags: [  'WebSockets', 'A*', 'Minimax', 'JavaScript', 'Node.js', 'Redis'],
     period: L('Automne 2026', 'Fall 2026'),
     context: L('Projet personnel', 'Personal project'),
     desc: {
@@ -143,7 +143,7 @@ export const projects = [
   {
     name: L('Telco Customer Churn : prédiction et rétention des clients', 'Telco Customer Churn: prediction and retention'),
     image: '/projects/telco-churn.png',
-    tags: ['Python', 'scikit-learn', 'SHAP', 'FastAPI', 'Streamlit', 'pandas', 'mlxtend', 'pytest', 'GitHub Actions'],
+    tags: [ 'scikit-learn', 'Python', 'SHAP', 'FastAPI', 'Streamlit', 'pandas', 'mlxtend', 'pytest', 'GitHub Actions'],
     period: L('Hiver 2026', 'Winter 2026'),
     context: L('Projet personnel', 'Personal project'),
     desc: {
