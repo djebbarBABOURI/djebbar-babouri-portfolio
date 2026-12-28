@@ -15,12 +15,31 @@ export const skills = [
     title: L('Data Science & Machine Learning', 'Data Science & Machine Learning'),
     items: ['NumPy', 'Pandas', 'Scikit-learn', 'Preprocessing', L('Classification', 'Classification'), L('Régression', 'Regression'), 'Clustering', L('Règles d’association', 'Association rules'), L('Séries temporelles', 'Time series'), L('Évaluation de modèles', 'Model evaluation')]
   },
-  { title: 'Deep Learning', items: ['PyTorch', 'Keras', L('Réseaux de neurones', 'Neural networks'), 'CNN', L('Entraînement & évaluation', 'Training & evaluation')] },
-  { title: L('IA générative & LLM', 'Generative AI & LLMs'), items: ['LLM APIs', 'Ollama', 'RAG', 'Embeddings', L('Recherche sémantique', 'Semantic search'), 'LangChain', 'MCP', 'Pinecone'] },
-  { title: L('Langages & bases de données', 'Languages & databases'), items: ['Python', 'Java', 'C', 'PHP', 'JavaScript', 'TypeScript', 'SQL', 'PostgreSQL', 'MySQL', 'Oracle', 'MongoDB', 'SQLite'] },
-  { title: L('Développement Web & API', 'Web development & APIs'), items: ['React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Node.js', 'Express.js', 'FastAPI', 'Django', 'Spring Boot', 'API REST', 'WebSockets'] },
-  { title: L('Visualisation & outils', 'Visualization & tools'), items: ['Matplotlib', 'Seaborn', 'Power BI', 'Git', 'GitHub', 'GitLab', 'Postman', 'Docker', 'JUnit', 'CI/CD', 'Agile / Scrum'] },
-]
+  {
+    title: 'Deep Learning',
+    items: ['PyTorch', 'Keras', L('Réseaux de neurones', 'Neural networks'), 'CNN', L('Entraînement & évaluation', 'Training & evaluation')]
+  },
+  {
+    title: L('IA générative & LLM', 'Generative AI & LLMs'),
+    items: ['LLM APIs', 'Ollama', 'RAG', 'Embeddings', L('Recherche sémantique', 'Semantic search'), 'LangChain', 'MCP', 'Pinecone']
+  },
+  {
+    title: L('Langages & bases de données', 'Languages & databases'),
+    items: ['Python', 'Java', 'C', 'PHP', 'JavaScript', 'TypeScript', 'SQL', 'PostgreSQL', 'MySQL', 'Oracle', 'MongoDB', 'SQLite']
+  },
+  {
+    title: L('Développement Web & API', 'Web development & APIs'),
+    items: ['React.js', 'Next.js', 'Vite', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Node.js', 'Express.js', 'FastAPI', 'Django', 'Spring Boot', 'API REST', 'WebSockets']
+  },
+  {
+    title: L('Backend & gestion des données', 'Backend & data management'),
+    items: ['SQLAlchemy', 'Alembic', 'ORM', 'JWT', L('Authentification', 'Authentication')]
+  },
+  {
+    title: L('Visualisation & outils', 'Visualization & tools'),
+    items: ['Matplotlib', 'Seaborn', 'Power BI', 'Git', 'GitHub', 'GitLab', 'Postman', 'Docker', 'JUnit', 'CI/CD', 'Agile / Scrum']
+  },
+];
 
 export const experience = [
   {
