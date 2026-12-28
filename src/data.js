@@ -55,6 +55,40 @@ export const education = [
 
 export const projects = [
   {
+  name: L('ArtisPro | Plateforme de mise en relation entre clients et artisans', 'ArtisPro | Client and artisan marketplace'),
+  image: '/projects/artispro.png',
+  tags: [
+    'FastAPI',
+    'Python',
+    'React',
+    'Vite',
+    'Tailwind CSS',
+    'PostgreSQL',
+    'SQLAlchemy',
+    'Alembic',
+    'WebSockets',
+    'scikit-learn',
+    'MCP',
+    'Ollama'
+  ],
+  period: L('Automne 2026', 'Fall 2026'),
+  context: L('Projet personnel', 'Personal project'),
+  desc: {
+    fr: [
+      'Développement d’une plateforme full-stack mettant en relation des clients et des artisans. Gestion des comptes avec validation administrative, recherche multicritère d’artisans, demandes de travaux, devis, rendez-vous, avis et messagerie en temps réel. Tableau de bord, calendrier, notifications persistantes et gestion des profils.',
+      'Intégration d’un système de diagnostic intelligent basé sur scikit-learn (TF-IDF et régression logistique) pour identifier le métier et l’urgence d’une panne. Évaluation sur 1 400 descriptions avec validation croisée en 5 groupes : 94 % de F1-score macro pour la classification des métiers et 97 % pour l’urgence.',
+      'Développement d’un assistant conversationnel agentique avec Ollama (Qwen 2.5 3B) et Model Context Protocol (MCP). Création d’un serveur MCP exposant des outils de diagnostic, de recherche d’artisans et de gestion des demandes, orchestrés par le backend FastAPI. Interface multilingue en français, arabe et anglais, avec prise en charge du RTL et des thèmes clair et sombre.'
+    ],
+    en: [
+      'Developed a full-stack marketplace connecting customers with local artisans. Features include account management with administrative approval, multi-criteria artisan search, service requests, quotations, appointments, reviews and real-time messaging. Includes dashboards, calendar, persistent notifications and profile management.',
+      'Integrated an intelligent troubleshooting system using scikit-learn (TF-IDF and logistic regression) to classify repair trades and assess issue urgency. Evaluated on 1,400 descriptions using 5-fold grouped cross-validation: 94% macro F1-score for trade classification and 97% for urgency prediction.',
+      'Built an agentic conversational assistant using Ollama (Qwen 2.5 3B) and the Model Context Protocol (MCP). Developed an MCP server exposing troubleshooting, artisan search and request management tools, orchestrated by the FastAPI backend. Multilingual interface supporting French, Arabic and English, RTL layout, and light and dark themes.'
+    ]
+  },
+  repo: 'https://github.com/djebbarBABOURI/artisPro.git',
+  demo: '',
+  visit: ''
+},{
     name: L('Assistant de recherche d’images piloté par LLM', 'LLM-driven image search assistant'), image: '/projects/image-search.png', tags: ['PyTorch', 'MCP', 'Ollama', 'FastAPI'], period: L('Automne 2026', 'Fall 2026'),
     context: L('Projet de groupe en Deep Learning, Master 2 IA, Université d’Artois', 'Group Deep Learning project, Master’s 2 AI, Université d’Artois'),
     desc: {
@@ -79,7 +113,7 @@ export const projects = [
   },
 
   {
-    name: L('QuizNet — Application de quiz multijoueur', 'QuizNet — Multiplayer quiz application'),
+    name: L('QuizNet | Application de quiz multijoueur', 'QuizNet | Multiplayer quiz application'),
     image: '/projects/quiznet.png',
     tags: ['TCP/UDP', 'C', 'Python', 'SQLite', 'Pthreads'],
     period: L('Automne 2026', 'Fall 2026'),
@@ -141,7 +175,7 @@ export const projects = [
     visit: 'https://domino-git-main-djebbar.vercel.app/'
   },
   {
-    name: L('Telco Customer Churn : prédiction et rétention des clients', 'Telco Customer Churn: prediction and retention'),
+    name: L('Telco Customer Churn | prédiction et rétention des clients', 'Telco Customer Churn | prediction and retention'),
     image: '/projects/telco-churn.png',
     tags: [ 'scikit-learn', 'Python', 'SHAP', 'FastAPI', 'Streamlit', 'pandas', 'mlxtend', 'pytest', 'GitHub Actions'],
     period: L('Hiver 2026', 'Winter 2026'),
@@ -162,6 +196,7 @@ export const projects = [
     demo: '/projets-gifs/telco_churn_demo.gif',
     visit: ''
   },
+  
 ]
 export const certifications = [
   {
