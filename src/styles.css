@@ -215,3 +215,19 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:2.5rem
 @media(min-width:120rem){:root{--maxw:80rem}}
 @media(hover:none){.projects article:hover{transform:none}.projects article:hover .shot img{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.read-more {
+  display: inline;
+  margin-left: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.read-more:hover {
+  text-decoration: underline;
+}
