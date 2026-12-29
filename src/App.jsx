@@ -223,14 +223,40 @@ export default function App() {
 
         <section id="pr" className="wrap" aria-labelledby="prh">
           <Head n="03" id="prh">{t.projects}</Head>
-          <div className="filters" role="group">
+          {/* <div className="filters" role="group">
             {[null, ...tags].map((x) => <button key={x ?? 'all'} aria-pressed={tag === x} 
            onClick={() => {
             setTag(x)
             setPage(1)
           }}>
               {x ?? t.all}</button>)}
-          </div>
+          </div> */}
+          <div className="project-filters">
+            <div className="filter-search">
+              <Icon d="M21 21l-4.34-4.34" />
+              <select
+                value={tag || ''}
+                onChange={(e) => {
+                  setTag(e.target.value || null)
+                  setPage(1)
+                }}
+                aria-label={lang === 'fr' ? 'Filtrer par technologie' : 'Filter by technology'}
+              >
+                <option value="">{t.all}</option>
+          
+                {tags.sort((a, b) => a.localeCompare(b)).map((x) => (
+                  <option key={x} value={x}>
+                    {x}
+                  </option>
+                ))}
+              </select>
+              <IChev />
+            </div>
+        
+            <span className="filter-count">
+              {filteredProjects.length} {lang === 'fr' ? 'projets' : 'projects'}
+            </span>
+        </div>
           <div className="projects">
             {displayedProjects.map((p, i) => (
               <article key={p.name.fr}>
