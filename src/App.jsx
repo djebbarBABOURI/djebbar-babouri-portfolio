@@ -32,16 +32,19 @@ const Head = ({ n, id, children }) => (
   </header>
 )
 
-const ExpandableText = ({ text, limit = 160, lang }) => {
+const ExpandableText = ({ paragraphs, limit = 200, lang }) => {
   const [expanded, setExpanded] = useState(false)
 
-  const isLong = text.length > limit
+  const fullText = paragraphs.join(' ')
+  const isLong = fullText.length > limit
 
   return (
-    <p>
-      {isLong && !expanded
-        ? `${text.slice(0, limit).trimEnd()}...`
-        : text}
+    <div className="project-description">
+      <div>
+        {expanded || !isLong
+          ? paragraphs.map((text, i) => <p key={i}>{text}</p>)
+          : <p>{fullText.slice(0, limit).trimEnd()}...</p>}
+      </div>
 
       {isLong && (
         <button
@@ -53,9 +56,10 @@ const ExpandableText = ({ text, limit = 160, lang }) => {
             : (lang === 'fr' ? 'Voir plus' : 'Read more')}
         </button>
       )}
-    </p>
+    </div>
   )
 }
+
 export default function App() {
   const [lang, setLang] = useState(() => store('lang') || (navigator.language.startsWith('fr') ? 'fr' : 'en'))
   const [theme, setTheme] = useState(() => store('theme') || 'dark')
@@ -220,14 +224,11 @@ export default function App() {
                   <p className="eyebrow sm"><span>{String(i + 1).padStart(2, '0')}</span><i /><em>{p.tags[0]}</em></p>
                   <h3>{tr(p.name, lang)}</h3>
                   <p className="meta">{tr(p.context, lang)} · {tr(p.period, lang)}</p>
-                  {p.desc[lang].map((d) => (
-                    <ExpandableText
-                      key={d}
-                      text={d}
-                      limit={160}
-                      lang={lang}
-                    />
-                  ))}
+                  <ExpandableText
+                    paragraphs={p.desc[lang]}
+                    limit={200}
+                    lang={lang}
+                  />
                   <p className="tagrow">{p.tags.map((x) => <span key={x}>{x}</span>)}</p>
                   <p className="links">
                     {p.repo && (
