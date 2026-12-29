@@ -73,7 +73,17 @@ export default function App() {
   const langRef = useRef(null)
   const t = T[lang]
   const tags = [...new Set(projects.flatMap((p) => p.tags))]
-
+  const [page, setPage] = useState(1)
+  const projectsPerPage = 6
+  const filteredProjects = projects.filter(
+    (p) => !tag || p.tags.includes(tag)
+  )
+  const totalPages = Math.ceil(filteredProjects.length / projectsPerPage)
+  const startIndex = (page - 1) * projectsPerPage
+  const displayedProjects = filteredProjects.slice(
+    startIndex,
+    startIndex + projectsPerPage
+  )
   const links = [['ab', t.about], ['exp', t.exp], ['pr', t.projects], ['sk', t.skills], ['ct', t.contact]]
   const rail = [['top', t.home], ['ab', t.about], ['exp', t.exp], ['pr', t.projects], ['sk', t.skills], ['ed', t.edu], ['ct', t.contact]]
 
@@ -214,10 +224,15 @@ export default function App() {
         <section id="pr" className="wrap" aria-labelledby="prh">
           <Head n="03" id="prh">{t.projects}</Head>
           <div className="filters" role="group">
-            {[null, ...tags].map((x) => <button key={x ?? 'all'} aria-pressed={tag === x} onClick={() => setTag(x)}>{x ?? t.all}</button>)}
+            {[null, ...tags].map((x) => <button key={x ?? 'all'} aria-pressed={tag === x} 
+           onClick={() => {
+            setTag(x)
+            setPage(1)
+          }}>
+              {x ?? t.all}</button>)}
           </div>
           <div className="projects">
-            {projects.filter((p) => !tag || p.tags.includes(tag)).map((p, i) => (
+            {displayedProjects.map((p, i) => (
               <article key={p.name.fr}>
                 <div className="shot"><img src={p.image} alt="" loading="lazy" onError={(e) => (e.currentTarget.parentElement.style.display = 'none')} /></div>
                 <div className="pbody">
@@ -253,6 +268,34 @@ export default function App() {
               </article>
             ))}
           </div>
+          {totalPages > 1 && (
+            <nav className="pagination" aria-label="Pagination">
+              <button
+                disabled={page === 1}
+                onClick={() => setPage(page - 1)}
+              >
+                {lang === 'fr' ? 'Précédent' : 'Previous'}
+              </button>
+          
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                <button
+                  key={n}
+                  className={page === n ? 'active' : ''}
+                  aria-current={page === n ? 'page' : undefined}
+                  onClick={() => setPage(n)}
+                >
+                  {n}
+                </button>
+              ))}
+          
+              <button
+                disabled={page === totalPages}
+                onClick={() => setPage(page + 1)}
+              >
+                {lang === 'fr' ? 'Suivant' : 'Next'}
+              </button>
+          </nav>
+        )}
         </section>
 
         <section id="sk" className="wrap" aria-labelledby="skh">
