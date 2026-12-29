@@ -63,7 +63,9 @@ const ExpandableText = ({ paragraphs, limit = 200, lang }) => {
 export default function App() {
   const [lang, setLang] = useState(() => store('lang') || (navigator.language.startsWith('fr') ? 'fr' : 'en'))
   const [theme, setTheme] = useState(() => store('theme') || 'dark')
-  const [tag, setTag] = useState(null)
+  const [selectedTags, setSelectedTags] = useState([])
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [tagSearch, setTagSearch] = useState('')
   const [copied, setCopied] = useState(false)
   const [photoOk, setPhotoOk] = useState(true)
   const [menu, setMenu] = useState(false)
@@ -73,10 +75,16 @@ export default function App() {
   const langRef = useRef(null)
   const t = T[lang]
   const tags = [...new Set(projects.flatMap((p) => p.tags))]
+  const filteredTags = tags
+    .filter((tag) =>
+      tag.toLowerCase().includes(tagSearch.toLowerCase())
+    )
+    .sort((a, b) => a.localeCompare(b))
   const [page, setPage] = useState(1)
   const projectsPerPage = 6
-  const filteredProjects = projects.filter(
-    (p) => !tag || p.tags.includes(tag)
+  const filteredProjects = projects.filter((p) =>
+    selectedTags.length === 0 ||
+    selectedTags.some((tag) => p.tags.includes(tag))
   )
   const totalPages = Math.ceil(filteredProjects.length / projectsPerPage)
   const startIndex = (page - 1) * projectsPerPage
@@ -84,6 +92,14 @@ export default function App() {
     startIndex,
     startIndex + projectsPerPage
   )
+  const toggleTag = (tag) => {
+    setSelectedTags((prev) =>
+      prev.includes(tag)
+        ? prev.filter((x) => x !== tag)
+        : [...prev, tag]
+    )
+    setPage(1)
+  }
   const links = [['ab', t.about], ['exp', t.exp], ['pr', t.projects], ['sk', t.skills], ['ct', t.contact]]
   const rail = [['top', t.home], ['ab', t.about], ['exp', t.exp], ['pr', t.projects], ['sk', t.skills], ['ed', t.edu], ['ct', t.contact]]
 
@@ -231,38 +247,105 @@ export default function App() {
           }}>
               {x ?? t.all}</button>)}
           </div> */}
-          <div className="project-filters">
-            <div className="filter-search">
-              <Icon d="M21 21l-4.34-4.34" />
-              <select
-                value={tag || ''}
-                onChange={(e) => {
-                  setTag(e.target.value || null)
-                  setPage(1)
-                }}
-                aria-label={lang === 'fr' ? 'Filtrer par technologie' : 'Filter by technology'}
+         <div className="project-filter">
+
+            <div className="filter-toolbar">
+              <button
+                className={`filter-toggle ${filtersOpen ? 'active' : ''}`}
+                onClick={() => setFiltersOpen(!filtersOpen)}
+                aria-expanded={filtersOpen}
               >
-                <option value="">{t.all}</option>
+                <Icon d="M4 6h16M7 12h10m-7 6h4" />
           
-                {tags.sort((a, b) => a.localeCompare(b)).map((x) => (
-                  <option key={x} value={x}>
-                    {x}
-                  </option>
-                ))}
-              </select>
-              <IChev />
+                {lang === 'fr' ? 'Technologies' : 'Technologies'}
+          
+                {selectedTags.length > 0 && (
+                  <span className="filter-number">
+                    {selectedTags.length}
+                  </span>
+                )}
+          
+                <IChev />
+              </button>
+          
+              {selectedTags.length > 0 && (
+                <button
+                  className="filter-reset"
+                  onClick={() => {
+                    setSelectedTags([])
+                    setPage(1)
+                  }}
+                >
+                  {lang === 'fr' ? 'Tout effacer' : 'Clear all'}
+                </button>
+              )}
+          
+              <span className="filter-count">
+                {filteredProjects.length} {lang === 'fr' ? 'projets' : 'projects'}
+              </span>
             </div>
-        
-            <span className="filter-count">
-              {filteredProjects.length} {lang === 'fr' ? 'projets' : 'projects'}
-            </span>
-        </div>
+          
+            {selectedTags.length > 0 && (
+              <div className="selected-tags">
+                {selectedTags.map((tag) => (
+                  <button key={tag} onClick={() => toggleTag(tag)}>
+                    {tag}
+                    <span>×</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          
+            {filtersOpen && (
+              <div className="filter-panel">
+          
+                <input
+                  type="search"
+                  className="filter-input"
+                  placeholder={
+                    lang === 'fr'
+                      ? 'Rechercher une technologie...'
+                      : 'Search technology...'
+                  }
+                  value={tagSearch}
+                  onChange={(e) => setTagSearch(e.target.value)}
+                />
+          
+                <div className="filter-options">
+                  {filteredTags.map((tag) => (
+                    <label key={tag} className="filter-option">
+                      <input
+                        type="checkbox"
+                        checked={selectedTags.includes(tag)}
+                        onChange={() => toggleTag(tag)}
+                      />
+                      <span>{tag}</span>
+                    </label>
+                  ))}
+                </div>
+          
+                <div className="filter-footer">
+                  <span>
+                    {selectedTags.length}{' '}
+                    {lang === 'fr'
+                      ? 'technologie(s) sélectionnée(s)'
+                      : 'selected technology(ies)'}
+                  </span>
+          
+                  <button onClick={() => setFiltersOpen(false)}>
+                    {lang === 'fr' ? 'Terminé' : 'Done'}
+                  </button>
+                </div>
+          
+              </div>
+            )}
+          </div>
           <div className="projects">
             {displayedProjects.map((p, i) => (
               <article key={p.name.fr}>
                 <div className="shot"><img src={p.image} alt="" loading="lazy" onError={(e) => (e.currentTarget.parentElement.style.display = 'none')} /></div>
                 <div className="pbody">
-                  <p className="eyebrow sm"><span>{String(i + 1).padStart(2, '0')}</span><i /><em>{p.tags[0]}</em></p>
+                  <p className="eyebrow sm"><span>{String(startIndex + i + 1).padStart(2, '0')}</span><i /><em>{p.tags[0]}</em></p>
                   <h3>{tr(p.name, lang)}</h3>
                   <p className="meta">{tr(p.context, lang)} · {tr(p.period, lang)}</p>
                   <ExpandableText
