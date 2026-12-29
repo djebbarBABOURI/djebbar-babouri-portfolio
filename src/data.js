@@ -105,7 +105,7 @@ export const projects = [
     ]
   },
   repo: 'https://github.com/djebbarBABOURI/artisPro.git',
-  demo: '',
+  demo: '/projets-gifs/artispro_demo.mp4',
   visit: ''
 },{
     name: L('Assistant de recherche d’images piloté par LLM', 'LLM-driven image search assistant'), image: '/projects/image-search.png', tags: ['PyTorch', 'MCP', 'Ollama', 'FastAPI'], period: L('Automne 2026', 'Fall 2026'),
