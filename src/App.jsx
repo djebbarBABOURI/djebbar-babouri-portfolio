@@ -32,6 +32,30 @@ const Head = ({ n, id, children }) => (
   </header>
 )
 
+const ExpandableText = ({ text, limit = 160, lang }) => {
+  const [expanded, setExpanded] = useState(false)
+
+  const isLong = text.length > limit
+
+  return (
+    <p>
+      {isLong && !expanded
+        ? `${text.slice(0, limit).trimEnd()}...`
+        : text}
+
+      {isLong && (
+        <button
+          className="read-more"
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded
+            ? (lang === 'fr' ? 'Voir moins' : 'Read less')
+            : (lang === 'fr' ? 'Voir plus' : 'Read more')}
+        </button>
+      )}
+    </p>
+  )
+}
 export default function App() {
   const [lang, setLang] = useState(() => store('lang') || (navigator.language.startsWith('fr') ? 'fr' : 'en'))
   const [theme, setTheme] = useState(() => store('theme') || 'dark')
@@ -196,7 +220,14 @@ export default function App() {
                   <p className="eyebrow sm"><span>{String(i + 1).padStart(2, '0')}</span><i /><em>{p.tags[0]}</em></p>
                   <h3>{tr(p.name, lang)}</h3>
                   <p className="meta">{tr(p.context, lang)} · {tr(p.period, lang)}</p>
-                  {p.desc[lang].map((d) => <p key={d}>{d}</p>)}
+                  {p.desc[lang].map((d) => (
+                    <ExpandableText
+                      key={d}
+                      text={d}
+                      limit={160}
+                      lang={lang}
+                    />
+                  ))}
                   <p className="tagrow">{p.tags.map((x) => <span key={x}>{x}</span>)}</p>
                   <p className="links">
                     {p.repo && (
