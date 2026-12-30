@@ -75,7 +75,7 @@ export const education = [
 export const projects = [
   {
     name: L('ArtisPro | Plateforme de mise en relation entre clients et artisans', 'ArtisPro | Client and artisan marketplace'),
-    image: '/projects/artispro.png',
+    image: '/projets-gifs/artispro.png',
     tags: [
       'FastAPI', 'Python', 'React', 'Vite', 'Tailwind CSS', 'PostgreSQL',
       'SQLAlchemy', 'Alembic', 'WebSockets', 'scikit-learn', 'RAG', 'MCP', 'Ollama'
