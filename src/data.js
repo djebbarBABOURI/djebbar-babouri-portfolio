@@ -74,40 +74,32 @@ export const education = [
 
 export const projects = [
   {
-  name: L('ArtisPro | Plateforme de mise en relation entre clients et artisans', 'ArtisPro | Client and artisan marketplace'),
-  image: '/projects/artispro.png',
-  tags: [
-    'FastAPI',
-    'Python',
-    'React',
-    'Vite',
-    'Tailwind CSS',
-    'PostgreSQL',
-    'SQLAlchemy',
-    'Alembic',
-    'WebSockets',
-    'scikit-learn',
-    'MCP',
-    'Ollama'
-  ],
-  period: L('Automne 2026', 'Fall 2026'),
-  context: L('Projet personnel', 'Personal project'),
-  desc: {
-    fr: [
-      'Développement d’une plateforme full-stack mettant en relation des clients et des artisans. Gestion des comptes avec validation administrative, recherche multicritère d’artisans, demandes de travaux, devis, rendez-vous, avis et messagerie en temps réel. Tableau de bord, calendrier, notifications persistantes et gestion des profils.',
-      'Intégration d’un système de diagnostic intelligent basé sur scikit-learn (TF-IDF et régression logistique) pour identifier le métier et l’urgence d’une panne. Évaluation sur 1 400 descriptions avec validation croisée en 5 groupes : 94 % de F1-score macro pour la classification des métiers et 97 % pour l’urgence.',
-      'Développement d’un assistant conversationnel agentique avec Ollama (Qwen 2.5 3B) et Model Context Protocol (MCP). Création d’un serveur MCP exposant des outils de diagnostic, de recherche d’artisans et de gestion des demandes, orchestrés par le backend FastAPI. Interface multilingue en français, arabe et anglais, avec prise en charge du RTL et des thèmes clair et sombre.'
+    name: L('ArtisPro | Plateforme de mise en relation entre clients et artisans', 'ArtisPro | Client and artisan marketplace'),
+    image: '/projects/artispro.png',
+    tags: [
+      'FastAPI', 'Python', 'React', 'Vite', 'Tailwind CSS', 'PostgreSQL',
+      'SQLAlchemy', 'Alembic', 'WebSockets', 'scikit-learn', 'RAG', 'MCP', 'Ollama'
     ],
-    en: [
-      'Developed a full-stack marketplace connecting customers with local artisans. Features include account management with administrative approval, multi-criteria artisan search, service requests, quotations, appointments, reviews and real-time messaging. Includes dashboards, calendar, persistent notifications and profile management.',
-      'Integrated an intelligent troubleshooting system using scikit-learn (TF-IDF and logistic regression) to classify repair trades and assess issue urgency. Evaluated on 1,400 descriptions using 5-fold grouped cross-validation: 94% macro F1-score for trade classification and 97% for urgency prediction.',
-      'Built an agentic conversational assistant using Ollama (Qwen 2.5 3B) and the Model Context Protocol (MCP). Developed an MCP server exposing troubleshooting, artisan search and request management tools, orchestrated by the FastAPI backend. Multilingual interface supporting French, Arabic and English, RTL layout, and light and dark themes.'
-    ]
-  },
-  repo: 'https://github.com/djebbarBABOURI/artisPro.git',
-  demo: '/projets-gifs/artispro_demo_web.mp4',
-  visit: ''
-},{
+    period: L('2025 – 2026', '2025 – 2026'),
+    context: L('Projet personnel', 'Personal project'),
+    desc: {
+      fr: [
+        'Développement d’une plateforme full-stack mettant en relation des clients et des artisans. Gestion des comptes avec validation administrative, recherche multicritère d’artisans, demandes de travaux, devis, rendez-vous, avis et messagerie en temps réel. Tableau de bord, calendrier, notifications persistantes et gestion des profils.',
+        'Intégration d’un diagnostic automatique avec scikit-learn (TF-IDF et régression logistique) pour identifier le métier et l’urgence d’une panne. Évaluation sur plus de 1 400 descriptions avec validation croisée groupée en 5 plis : 93 % de F1-score macro pour les métiers et 98 % pour l’urgence.',
+        'Développement d’un assistant conversationnel agentique avec Ollama (Qwen3 8B) et Model Context Protocol (MCP) : un serveur MCP expose des outils de diagnostic, de recherche d’artisans et de gestion des demandes, orchestrés par le backend FastAPI.',
+        'Ajout d’une aide documentaire RAG avec recherche hybride (embeddings bge-m3 et TF-IDF) et réponses citant leurs sources. Interface en français, arabe et anglais, avec prise en charge du RTL et des thèmes clair et sombre.'
+      ],
+      en: [
+        'Developed a full-stack marketplace connecting clients with local artisans. Features include account approval by an administrator, multi-criteria artisan search, service requests, quotes, appointments, reviews and real-time messaging, plus dashboards, a calendar, persistent notifications and profile management.',
+        'Integrated automatic troubleshooting with scikit-learn (TF-IDF and logistic regression) to identify the trade and urgency of a problem. Evaluated on over 1,400 descriptions with grouped 5-fold cross-validation: 93% macro F1-score for trades and 98% for urgency.',
+        'Built an agentic conversational assistant using Ollama (Qwen3 8B) and the Model Context Protocol (MCP): an MCP server exposes troubleshooting, artisan search and request management tools, orchestrated by the FastAPI backend.',
+        'Added a RAG-based help page with hybrid search (bge-m3 embeddings and TF-IDF) and source-cited answers. Interface available in French, Arabic and English, with RTL support and light and dark themes.'
+      ]
+    },
+    repo: 'https://github.com/djebbarBABOURI/artisPro.git',
+    demo: '/projets-gifs/artispro_demo_web.mp4',
+    visit: ''
+  },{
     name: L('Assistant de recherche d’images piloté par LLM', 'LLM-driven image search assistant'), image: '/projects/image-search.png', tags: ['PyTorch', 'MCP', 'Ollama', 'FastAPI'], period: L('Automne 2026', 'Fall 2026'),
     context: L('Projet de groupe en Deep Learning, Master 2 IA, Université d’Artois', 'Group Deep Learning project, Master’s 2 AI, Université d’Artois'),
     desc: {
