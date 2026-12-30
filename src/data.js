@@ -101,6 +101,7 @@ export const projects = [
     visit: ''
   },{
     name: L('Assistant de recherche d’images piloté par LLM', 'LLM-driven image search assistant'), image: '/projects/image-search.png', tags: ['PyTorch', 'MCP', 'Ollama', 'FastAPI'], period: L('Automne 2026', 'Fall 2026'),
+    image: '/projets-gifs/oxford_pets.png',
     context: L('Projet de groupe en Deep Learning, Master 2 IA, Université d’Artois', 'Group Deep Learning project, Master’s 2 AI, Université d’Artois'),
     desc: {
       fr: ['Assistant en langage naturel utilisant plusieurs outils MCP pour explorer 7 400 images de 37 races d’animaux (Oxford-IIIT Pets). Développement personnel du serveur et du client MCP, de l’interface web, de l’intégration d’Ollama et de la recherche d’images similaires par CNN.', 'Fine-tuning d’un CNN pré-entraîné : 89,2 % d’accuracy top-1 et 99,0 % top-5, contre 70,9 % et 92,8 % en entraînement from scratch (5 seeds, 100 époques).'],
@@ -113,6 +114,7 @@ export const projects = [
 
   {
     name: L('Assistant de questions-réponses sur PDF', 'PDF question-answering assistant'), image: '/projects/pdf-qa.png', tags: ['RAG', 'React', 'Node.js', 'LangChain', 'Ollama', 'Pinecone', 'MongoDB'], period: L('Automne 2026', 'Fall 2026'),
+    image: '/projets-gifs/agentic_rag.png',
     context: L('Projet personnel', 'Personal project'),
     desc: {
       fr: ['Assistant permettant d’interroger des PDF en langage naturel et d’obtenir des réponses accompagnées des pages sources, utilisé pour mes cours et la lecture d’articles scientifiques.', 'Architecture RAG : indexation des extraits dans Pinecone, génération par un LLM local via Ollama, conversations stockées dans MongoDB.'],
@@ -125,7 +127,7 @@ export const projects = [
 
   {
     name: L('QuizNet | Application de quiz multijoueur', 'QuizNet | Multiplayer quiz application'),
-    image: '/projects/quiznet.png',
+    image: '/projets-gifs/quiznet.png',
     tags: ['TCP/UDP', 'C', 'Python', 'SQLite', 'Pthreads'],
     period: L('Automne 2026', 'Fall 2026'),
     context: L('Projet en réseaux, Master 1 Informatique', 'Computer Networks project, Master’s 1 Computer Science'),
@@ -145,7 +147,7 @@ export const projects = [
   },
   {
     name: L('Application de gestion des dépenses personnelles', 'Personal expense tracker'),
-    image: '/projects/expense-tracker.png',
+    image: '/projets-gifs/rylize.png',
     tags: ['scikit-learn', 'React', 'Node.js', 'Express', 'MongoDB', 'Python', 'FastAPI', 'Docker', 'GitHub Actions'],
     period: L('Automne 2026', 'Fall 2026'),
     context: L('Projet personnel', 'Personal project'),
@@ -167,7 +169,7 @@ export const projects = [
   },
     {
     name: L('Domino en ligne avec adversaire IA', 'Online dominoes with an AI opponent'),
-    image: '/projects/domino.png',
+    image: '/projets-gifs/domino.png',
     tags: [  'WebSockets', 'A*', 'Minimax', 'JavaScript', 'Node.js', 'Redis'],
     period: L('Automne 2026', 'Fall 2026'),
     context: L('Projet personnel', 'Personal project'),
@@ -187,7 +189,7 @@ export const projects = [
   },
   {
     name: L('Telco Customer Churn | prédiction et rétention des clients', 'Telco Customer Churn | prediction and retention'),
-    image: '/projects/telco-churn.png',
+    image: '/projets-gifs/telco-churn.png',
     tags: [ 'scikit-learn', 'Python', 'SHAP', 'FastAPI', 'Streamlit', 'pandas', 'mlxtend', 'pytest', 'GitHub Actions'],
     period: L('Hiver 2026', 'Winter 2026'),
     context: L('Projet personnel', 'Personal project'),
