@@ -189,7 +189,7 @@ export const projects = [
   },
   {
     name: L('Telco Customer Churn | prédiction et rétention des clients', 'Telco Customer Churn | prediction and retention'),
-    image: '/projets-gifs/telco-churn.png',
+    image: '/projets-gifs/telco_churn.png',
     tags: [ 'scikit-learn', 'Python', 'SHAP', 'FastAPI', 'Streamlit', 'pandas', 'mlxtend', 'pytest', 'GitHub Actions'],
     period: L('Hiver 2026', 'Winter 2026'),
     context: L('Projet personnel', 'Personal project'),
